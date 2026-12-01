@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwSearchBar extends StatelessWidget {
   const AdwSearchBar({
@@ -13,8 +13,8 @@ class AdwSearchBar extends StatelessWidget {
     this.toggleSearchBar,
     this.hintText,
     this.constraints,
-  })  : textField = null,
-        super(key: key);
+  }) : textField = null,
+       super(key: key);
 
   const AdwSearchBar.custom({
     Key? key,
@@ -24,11 +24,11 @@ class AdwSearchBar extends StatelessWidget {
     this.fillColor,
     this.search,
     this.hintText,
-  })  : toggleSearchBar = null,
-        controller = null,
-        onSubmitted = null,
-        onChanged = null,
-        super(key: key);
+  }) : toggleSearchBar = null,
+       controller = null,
+       onSubmitted = null,
+       onChanged = null,
+       super(key: key);
 
   final Widget? search;
   final EdgeInsets? padding;
@@ -54,24 +54,20 @@ class AdwSearchBar extends StatelessWidget {
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
     );
 
-    const _escKey = 4294967323;
-
     return Container(
-      padding: padding ??
-          const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 2,
-          ),
+      padding:
+          padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       color: Theme.of(context).appBarTheme.backgroundColor,
-      child: RawKeyboardListener(
+      child: KeyboardListener(
         focusNode: FocusNode(),
-        onKey: (event) {
-          if (event.runtimeType == RawKeyDownEvent &&
-              event.logicalKey.keyId == _escKey) {
+        onKeyEvent: (event) {
+          if (event is KeyDownEvent &&
+              event.logicalKey == LogicalKeyboardKey.escape) {
             toggleSearchBar?.call(value: false);
           }
         },
-        child: textField?.call(decoration) ??
+        child:
+            textField?.call(decoration) ??
             TextField(
               controller: controller,
               autofocus: true,

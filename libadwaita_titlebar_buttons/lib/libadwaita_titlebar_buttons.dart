@@ -6,17 +6,11 @@ export 'package:libadwaita_core/libadwaita_core.dart';
 
 extension LibAdwTitlebarButtons on AdwControls {
   AdwControls titlebarButtons([ThemeType? themeType]) => AdwControls(
-        closeBtn: (onClose) => DecoratedCloseButton(
-          onPressed: onClose,
-          type: themeType,
-        ),
-        minimizeBtn: (onMinimize) => DecoratedMinimizeButton(
-          onPressed: onMinimize,
-          type: themeType,
-        ),
-        maximizeBtn: (onMaximize) => DecoratedMaximizeButton(
-          onPressed: onMaximize,
-          type: themeType,
-        ),
-      );
+    closeBtn: (onClose) =>
+        DecoratedCloseButton(onPressed: onClose, type: themeType),
+    minimizeBtn: (onMinimize) =>
+        DecoratedMinimizeButton(onPressed: onMinimize, type: themeType),
+    maximizeBtn: (onMaximize) =>
+        DecoratedMaximizeButton(onPressed: onMaximize, type: themeType),
+  );
 }

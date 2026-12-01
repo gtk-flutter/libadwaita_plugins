@@ -1,3 +1,8 @@
+## 1.0.0
+
+* Require Flutter >=3.47.0 / Dart >=3.13.0 and migrate to `package:material_ui`
+* Support `libadwaita_searchbar` up to `<2.0.0`
+
 ## 0.5.8
 
 * Add Progress Indicator field

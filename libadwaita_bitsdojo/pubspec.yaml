@@ -1,11 +1,11 @@
 name: libadwaita_bitsdojo
 description: A libadwaita package for providing an extension to AdwActions for bitsdojo_window package
-version: 0.5.5
+version: 0.6.0
 repository: https://github.com/gtk-flutter/libadwaita_plugins/tree/main/libadwaita_bitsdojo
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
-  flutter: ">=1.17.0"
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   bitsdojo_window_linux: ">=0.1.2 <2.0.0"
@@ -14,7 +14,7 @@ dependencies:
   bitsdojo_window_windows: ">=0.1.2 <2.0.0"
   flutter:
     sdk: flutter
-  libadwaita_core: ">=0.5.3 <1.0.0"
+  libadwaita_core: ">=0.5.3 <2.0.0"
 
 dev_dependencies: 
   very_good_analysis: ^2.4.0

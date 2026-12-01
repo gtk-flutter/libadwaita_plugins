@@ -1,3 +1,8 @@
+## 0.6.0
+
+* Require Flutter >=3.47.0 / Dart >=3.13.0
+* Support `libadwaita_core` up to `<2.0.0`
+
 ## 0.5.5
 
 * Update pubspec to show support for all platforms

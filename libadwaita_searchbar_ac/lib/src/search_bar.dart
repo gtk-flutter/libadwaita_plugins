@@ -1,6 +1,6 @@
 import 'package:easy_autocomplete/easy_autocomplete.dart';
-import 'package:flutter/material.dart';
 import 'package:libadwaita_searchbar/libadwaita_searchbar.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwSearchBarAc extends StatelessWidget {
   const AdwSearchBarAc({
@@ -48,7 +48,7 @@ class AdwSearchBarAc extends StatelessWidget {
         decoration: decoration,
         onChanged: onChanged,
         onSubmitted: onSubmitted,
-        progressIndicatorBuilder: progressIndicatorBuilder ?? SizedBox(),
+        progressIndicatorBuilder: progressIndicatorBuilder ?? const SizedBox(),
         suggestionBuilder: (data) => Container(
           margin: const EdgeInsets.all(1),
           padding: const EdgeInsets.all(5),

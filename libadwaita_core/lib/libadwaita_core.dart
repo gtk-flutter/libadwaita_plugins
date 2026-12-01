@@ -1,15 +1,11 @@
 library libadwaita_core;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 typedef AdwControlsWidget = Widget? Function(VoidCallback?);
 
 class AdwControls {
-  AdwControls({
-    this.closeBtn,
-    this.maximizeBtn,
-    this.minimizeBtn,
-  });
+  AdwControls({this.closeBtn, this.maximizeBtn, this.minimizeBtn});
 
   final AdwControlsWidget? closeBtn;
   final AdwControlsWidget? maximizeBtn;
@@ -19,12 +15,11 @@ class AdwControls {
     AdwControlsWidget? closeBtn,
     AdwControlsWidget? maximizeBtn,
     AdwControlsWidget? minimizeBtn,
-  }) =>
-      AdwControls(
-        closeBtn: closeBtn ?? this.closeBtn,
-        maximizeBtn: maximizeBtn ?? this.maximizeBtn,
-        minimizeBtn: minimizeBtn ?? this.minimizeBtn,
-      );
+  }) => AdwControls(
+    closeBtn: closeBtn ?? this.closeBtn,
+    maximizeBtn: maximizeBtn ?? this.maximizeBtn,
+    minimizeBtn: minimizeBtn ?? this.minimizeBtn,
+  );
 }
 
 class AdwActions {
@@ -51,13 +46,12 @@ class AdwActions {
     VoidCallback? onDoubleTap,
     VoidCallback? onHeaderDrag,
     VoidCallback? onRightClick,
-  }) =>
-      AdwActions(
-        onClose: onClose ?? this.onClose,
-        onMaximize: onMaximize ?? this.onMaximize,
-        onMinimize: onMinimize ?? this.onMinimize,
-        onDoubleTap: onDoubleTap ?? this.onDoubleTap,
-        onHeaderDrag: onHeaderDrag ?? this.onHeaderDrag,
-        onRightClick: onRightClick ?? this.onRightClick,
-      );
+  }) => AdwActions(
+    onClose: onClose ?? this.onClose,
+    onMaximize: onMaximize ?? this.onMaximize,
+    onMinimize: onMinimize ?? this.onMinimize,
+    onDoubleTap: onDoubleTap ?? this.onDoubleTap,
+    onHeaderDrag: onHeaderDrag ?? this.onHeaderDrag,
+    onRightClick: onRightClick ?? this.onRightClick,
+  );
 }

@@ -1,3 +1,8 @@
+## 1.0.0
+
+* Require Flutter >=3.47.0 / Dart >=3.13.0 and migrate to `package:material_ui`
+* Migrate `RawKeyboardListener`/`RawKeyDownEvent` to `KeyboardListener`/`KeyDownEvent`
+
 ## 0.5.7
 
 * Fix default padding
