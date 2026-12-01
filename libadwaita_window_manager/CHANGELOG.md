@@ -1,3 +1,8 @@
+## 0.6.0
+
+* Require Flutter >=3.50.0 / Dart >=3.14.0
+* Upgrade `window_manager` to `^0.7.0` and migrate to the synchronous `WindowManager.instance.getCurrent()` native API
+
 ## 0.5.4+1
 
 * Update Readme docs

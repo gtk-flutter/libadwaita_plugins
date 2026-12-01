@@ -1,3 +1,8 @@
+## 1.0.0
+
+* Require Flutter >=3.47.0 / Dart >=3.13.0
+* Replace `package:flutter/material.dart` import with `package:flutter/widgets.dart`
+
 ## 0.5.4
 
 * Fix copyWith

@@ -9,27 +9,28 @@ export 'package:libadwaita_core/libadwaita_core.dart';
 
 final _supportedPlatform =
     !kIsWeb && (Platform.isLinux || Platform.isWindows || Platform.isMacOS);
-WindowManager? _windowManager = _supportedPlatform ? windowManager : null;
 
-Future<void> _maximizeOrRestore() async {
-  if (_windowManager == null) return;
+Window? get _currentWindow =>
+    _supportedPlatform ? WindowManager.instance.getCurrent() : null;
 
-  final isMaximized = await _windowManager!.isMaximized();
-  if (!isMaximized) {
-    await _windowManager?.maximize();
+void _maximizeOrRestore() {
+  final window = _currentWindow;
+  if (window == null) return;
+
+  if (!window.isMaximized) {
+    window.maximize();
     return;
   }
 
-  await _windowManager?.unmaximize();
+  window.unmaximize();
 }
 
 extension LibAdwWindowManager on AdwActions {
   AdwActions get windowManager => AdwActions(
-        onClose: _windowManager?.close,
-        onMaximize: _maximizeOrRestore,
-        onMinimize: _windowManager?.minimize,
-        onDoubleTap: _maximizeOrRestore,
-        onHeaderDrag: _windowManager?.startDragging,
-        onRightClick: _windowManager?.popUpWindowMenu,
-      );
+    onClose: () => _currentWindow?.close(),
+    onMaximize: _maximizeOrRestore,
+    onMinimize: () => _currentWindow?.minimize(),
+    onDoubleTap: _maximizeOrRestore,
+    onHeaderDrag: () => _currentWindow?.startDragging(),
+  );
 }

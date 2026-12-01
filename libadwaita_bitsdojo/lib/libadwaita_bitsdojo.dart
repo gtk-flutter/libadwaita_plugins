@@ -9,10 +9,10 @@ export 'src/app_window.dart';
 
 extension LibAdwBitsdojo on AdwActions {
   AdwActions get bitsdojo => AdwActions(
-        onClose: appWindow?.close,
-        onMaximize: appWindow?.maximizeOrRestore,
-        onMinimize: appWindow?.minimize,
-        onDoubleTap: appWindow?.maximizeOrRestore,
-        onHeaderDrag: appWindow?.startDragging,
-      );
+    onClose: appWindow?.close,
+    onMaximize: appWindow?.maximizeOrRestore,
+    onMinimize: appWindow?.minimize,
+    onDoubleTap: appWindow?.maximizeOrRestore,
+    onHeaderDrag: appWindow?.startDragging,
+  );
 }

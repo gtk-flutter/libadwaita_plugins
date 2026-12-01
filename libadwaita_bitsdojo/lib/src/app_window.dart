@@ -41,5 +41,5 @@ void doWhenWindowReady(VoidCallback callback) {
 
 DesktopWindow? get appWindow =>
     !kIsWeb && (Platform.isLinux || Platform.isMacOS || Platform.isWindows)
-        ? _platform.appWindow
-        : null;
+    ? _platform.appWindow
+    : null;

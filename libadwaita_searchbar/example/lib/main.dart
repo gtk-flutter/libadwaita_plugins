@@ -1,13 +1,13 @@
 import 'package:adwaita/adwaita.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:libadwaita/libadwaita.dart';
 import 'package:libadwaita_searchbar/libadwaita_searchbar.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +21,11 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends HookWidget {
-  const MyHomePage({Key? key}) : super(key: key);
+  const MyHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final _searchController = TextEditingController();
+    final searchController = useTextEditingController();
     final toggleSearch = useState<bool>(false);
     final searchedTerm = useState<String>('');
 
@@ -35,23 +35,21 @@ class MyHomePage extends HookWidget {
     }
 
     return AdwScaffold(
-      headerbar: (_) => AdwHeaderBar(
-        start: [
-          AdwHeaderButton(
-            isActive: toggleSearch.value,
-            onPressed: toggleSearchBar,
-            icon: const Icon(Icons.search, size: 20),
-          ),
-        ],
-        title: toggleSearch.value
-            ? AdwSearchBar(
-                search: null,
-                toggleSearchBar: toggleSearchBar,
-                onSubmitted: (str) => searchedTerm.value = str,
-                controller: _searchController,
-              )
-            : const Text('Search bar demo'),
-      ),
+      start: [
+        AdwHeaderButton(
+          isActive: toggleSearch.value,
+          onPressed: toggleSearchBar,
+          icon: const Icon(Icons.search, size: 20),
+        ),
+      ],
+      title: toggleSearch.value
+          ? AdwSearchBar(
+              search: null,
+              toggleSearchBar: toggleSearchBar,
+              onSubmitted: (str) => searchedTerm.value = str,
+              controller: searchController,
+            )
+          : const Text('Search bar demo'),
       body: Center(
         child: Text(
           searchedTerm.value.isNotEmpty
